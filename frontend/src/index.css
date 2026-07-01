@@ -1,0 +1,391 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --color-accent: #ffffff;
+  --color-accent-dark: #f1f5f9;
+  --color-highlight: #ffffff;
+  --color-bg-light: #0a0a0a;
+  --color-text-dark: #ffffff;
+  --color-border-light: rgba(255, 255, 255, 0.12);
+  --color-input-border: rgba(255, 255, 255, 0.15);
+}
+
+/* Custom Scrollbar - Dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Base Body Styles */
+body {
+  background-color: #0a0a0a;
+  color: #d0d0d0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+  margin: 0;
+  overflow-x: hidden;
+  transition: background-color 300ms ease-out, color 300ms ease-out;
+}
+
+/* Typography Hierarchy */
+h1, .text-h1 {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+h2, .text-h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+h3, .text-h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+label, .text-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* Layout Grid & Spacing Container */
+.main-container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+@media (min-width: 768px) {
+  .main-container {
+    padding: 32px 24px;
+  }
+}
+
+/* Glassmorphism Card Design */
+.app-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  transition: border-color 300ms ease-out, background-color 300ms ease-out, box-shadow 300ms ease-out;
+}
+
+.app-card:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Form Inputs & Controls */
+.form-input-number, .form-select {
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: border-color 300ms ease-out, box-shadow 300ms ease-out, background-color 300ms ease-out;
+}
+
+.form-input-number::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.form-input-number:focus, .form-select:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+/* Dropdown styling matches input */
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 32px;
+}
+
+.form-select option {
+  background-color: #0a0a0a;
+  color: #ffffff;
+}
+
+/* Pure Black and White Buttons */
+.app-button {
+  height: 44px;
+  padding: 0 20px;
+  font-weight: 600;
+  color: #0a0a0a;
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 300ms ease-out, border-color 300ms ease-out, color 300ms ease-out;
+}
+
+.app-button:hover {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* For buttons that touch input groups directly */
+.app-button-group {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+/* Cutoff Result Display */
+.cutoff-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  margin: 24px 0;
+}
+
+.cutoff-number {
+  font-size: 48px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+/* College Results Cards & Grid */
+.colleges-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .colleges-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .colleges-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.college-result-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 16px;
+  transition: border-color 300ms ease-out, background-color 300ms ease-out;
+}
+
+.college-result-card:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.college-result-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.college-result-cutoff {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.college-result-details {
+  font-size: 12px;
+  color: #a0a0a0;
+}
+
+/* Error States */
+.error-alert-box {
+  background: rgba(220, 38, 38, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Interactive Link override */
+.accent-link {
+  color: #ffffff;
+  transition: opacity 300ms ease-out;
+  text-decoration: underline;
+}
+
+.accent-link:hover {
+  opacity: 0.8;
+}
+
+/* Glass navigation customized for light mode */
+.glass-nav-light {
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Active Nav State */
+.active-nav-item {
+  color: #ffffff !important;
+  border-bottom: 2px solid #ffffff;
+}
+
+/* Redesign transitions and animations */
+
+/* Smooth 300ms transitions utility class */
+.transition-smooth {
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Micro-interaction card */
+.feature-card-micro {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), border-color 300ms ease, background-color 300ms ease, box-shadow 300ms ease;
+}
+
+.feature-card-micro:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.feature-card-micro .feature-icon-container {
+  display: inline-flex;
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  color: #ffffff;
+  margin-bottom: 16px;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), background-color 300ms ease;
+}
+
+.feature-card-micro:hover .feature-icon-container {
+  transform: scale(1.1) rotate(5deg);
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.feature-card-micro .feature-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.feature-card-micro .feature-desc {
+  color: #a0a0a0;
+  font-size: 14px;
+  line-height: 1.6;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), color 300ms ease;
+}
+
+.feature-card-micro:hover .feature-desc {
+  transform: translateX(4px);
+  color: #ffffff;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes pulseInteractive {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0);
+  }
+}
+
+.pulse-interactive {
+  transition: all 300ms ease;
+}
+
+.pulse-interactive:hover {
+  animation: pulseInteractive 1.5s infinite;
+}
+
+/* Transparent Sticky Nav state transitions */
+.nav-transparent {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.nav-scrolled {
+  background: rgba(10, 10, 10, 0.75) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4) !important;
+}
